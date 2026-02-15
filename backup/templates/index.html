@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Queue Management</title>
+</head>
+<body>
+
+<h1>Hospital Queue Management</h1>
+
+<form method="POST" action="/add">
+    <input type="text" name="name" placeholder="Patient Name" required>
+    <input type="number" name="age" placeholder="Age" required>
+
+    <select name="department">
+        <option>General</option>
+        <option>Cardiology</option>
+        <option>Orthopedic</option>
+        <option>Neurology</option>
+        <option>Dermatology</option>
+        <option>Pediatrics</option>
+        <option>ENT</option>
+        <option>Gynecology</option>
+        <option>Oncology</option>
+        <option>Urology</option>
+        <option>Psychiatry</option>
+        <option>Ophthalmology</option>
+        <option>Radiology</option>
+    </select>
+
+    <button type="submit">Get Token</button>
+</form>
+
+<hr>
+
+<h2>Department Queues</h2>
+
+{% for dept, patients in queues.items() %}
+    <h3>{{ dept }}</h3>
+
+    {% if patients %}
+        <ul>
+            {% for patient in patients %}
+                <li>
+                    {{ patient.token }} - {{ patient.name }} (Age: {{ patient.age }})
+                </li>
+            {% endfor %}
+        </ul>
+
+        <a href="/next/{{ dept }}">
+            <button>Call Next in {{ dept }}</button>
+        </a>
+
+    {% else %}
+        <p>No patients in queue</p>
+    {% endif %}
+
+    <hr>
+{% endfor %}
+
+</body>
+</html>
